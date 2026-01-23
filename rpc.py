@@ -106,7 +106,7 @@ class RPCContext:
                 code.write(make_u32load(current_gpr, buf))
                 to_free.append(buf)
                 current_gpr += 1
-            elif type(arg) is I16 or type(arg) is I8 or type(arg) is bool or type(arg) is U8:
+            elif isinstance(arg, (I16, I8, U8, bool)):
                 code.write(_asm(f"li {current_gpr}, {int(arg)}"))
                 current_gpr += 1
             elif type(arg) is U16:
